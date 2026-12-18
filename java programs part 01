@@ -1,0 +1,507 @@
+Program 1: Matrix AdditionProblem Statement: Develop a Java program to add two matrices of suitable order $N$ (the value of $N$ should be read from command line arguments).Note: Your original code asks for N via Scanner instead of command-line arguments (args[0]), even though the problem statement and Eclipse instructions specify command-line arguments. Below is the exact code you provided, cleaned of page headers/footers.Code (MatrixAddition.java)Javaimport java.util.Scanner;
+
+public class MatrixAddition {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read the order of the matrix
+        System.out.print("Enter the order of the matrix (N): ");
+        int N = sc.nextInt();
+
+        // Declare matrices
+        int[][] matrix1 = new int[N][N];
+        int[][] matrix2 = new int[N][N];
+        int[][] result = new int[N][N];
+
+        // Read Matrix 1
+        System.out.println("Enter elements of Matrix 1:");
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                matrix1[i][j] = sc.nextInt();
+            }
+        }
+
+        // Read Matrix 2
+        System.out.println("Enter elements of Matrix 2:");
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                matrix2[i][j] = sc.nextInt();
+            }
+        }
+
+        // Add matrices
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                result[i][j] = matrix1[i][j] + matrix2[i][j];
+            }
+        }
+
+        // Display Result
+        System.out.println("Resultant Matrix:");
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                System.out.print(result[i][j] + "\t");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
+Steps to Pass Command-Line Arguments in EclipseClick Run → Run Configurations → Arguments.Under Program arguments, type the order of the matrix (e.g., 2 or 3).Click Apply and Close.Run the application.Program 2: Stack OperationsProblem Statement: Develop a Stack class to hold a maximum of 10 integers with suitable methods. Develop a Java main method to illustrate Stack operations.Code (Stack.java)Javaimport java.util.Scanner;
+
+public class Stack {
+    private static final int MAX_SIZE = 10;
+    private int[] stackArray;
+    private int top;
+
+    public Stack() {
+        stackArray = new int[MAX_SIZE];
+        top = -1;
+    }
+
+    public void push(int value) {
+        if (top < MAX_SIZE - 1) {
+            stackArray[++top] = value;
+            System.out.println("Pushed: " + value);
+        } else {
+            System.out.println("Stack Overflow! Cannot push " + value + ".");
+        }
+    }
+
+    public int pop() {
+        if (top >= 0) {
+            int poppedValue = stackArray[top--];
+            System.out.println("Popped: " + poppedValue);
+            return poppedValue;
+        } else {
+            System.out.println("Stack Underflow! Cannot pop from an empty stack.");
+            return -1; // Return a default value for simplicity
+        }
+    }
+
+    public int peek() {
+        if (top >= 0) {
+            System.out.println("Peeked: " + stackArray[top]);
+            return stackArray[top];
+        } else {
+            System.out.println("Stack is empty. Cannot peek.");
+            return -1; // Return a default value for simplicity
+        }
+    }
+
+    public void display() {
+        if (top >= 0) {
+            System.out.print("Stack Contents: ");
+            for (int i = top; i >= 0; --i) {
+                System.out.print(stackArray[i] + " ");
+            }
+            System.out.println();
+        } else {
+            System.out.println("Stack is empty.");
+        }
+    }
+
+    public static void main(String[] args) {
+        Stack stack = new Stack();
+        Scanner scanner = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\nStack Menu:");
+            System.out.println("1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Peek");
+            System.out.println("4. Display Stack Contents");
+            System.out.println("0. Exit");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter the value to push: ");
+                    int valueToPush = scanner.nextInt();
+                    stack.push(valueToPush);
+                    break;
+                case 2:
+                    stack.pop();
+                    break;
+                case 3:
+                    stack.peek();
+                    break;
+                case 4:
+                    stack.display();
+                    break;
+                case 0:
+                    System.out.println("Exiting the program. Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        } while (choice != 0);
+
+        scanner.close();
+    }
+}
+OutputPlaintextStack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 1
+Enter the value to push: 9
+Pushed: 9
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 1
+Enter the value to push: 8
+Pushed: 8
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 1
+Enter the value to push: 7
+Pushed: 7
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 1
+Enter the value to push: 6
+Pushed: 6
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 4
+Stack Contents: 6 7 8 9
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 3
+Peeked: 6
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 2
+Popped: 6
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 2
+Popped: 7
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 2
+Popped: 8
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 2
+Popped: 9
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 2
+Stack Underflow! Cannot pop from an empty stack.
+
+Stack Menu:
+1. Push
+2. Pop
+3. Peek
+4. Display Stack Contents
+0. Exit
+Enter your choice: 0
+Exiting the program. Goodbye!
+Program 3: Student DetailsProblem Statement: Create a Java class called Student with the USN, Name, Branch, and Phone details as variables within it. Write a Java program to create $N$ Student objects and print the USN, Name, Branch, and Phone of these objects with suitable headings.Code (StudentDetails.java)Javaimport java.util.Scanner;
+
+class Student {
+    String usn;
+    String name;
+    String branch;
+    String phone;
+
+    // Constructor
+    Student(String usn, String name, String branch, String phone) {
+        this.usn = usn;
+        this.name = name;
+        this.branch = branch;
+        this.phone = phone;
+    }
+
+    // Method to display student details
+    void display() {
+        System.out.printf("%-15s %-20s %-15s %-15s\n", usn, name, branch, phone);
+    }
+}
+
+public class StudentDetails {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the number of students: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // Consume newline
+
+        Student[] students = new Student[n];
+
+        // Read student details
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details of Student " + (i + 1));
+            System.out.print("Enter USN: ");
+            String usn = sc.nextLine();
+            System.out.print("Enter Name: ");
+            String name = sc.nextLine();
+            System.out.print("Enter Branch: ");
+            String branch = sc.nextLine();
+            System.out.print("Enter Phone: ");
+            String phone = sc.nextLine();
+
+            students[i] = new Student(usn, name, branch, phone);
+        }
+
+        // Display student details
+        System.out.println("\n---------------- Student Details ----------------");
+        System.out.printf("%-15s %-20s %-15s %-15s\n", "USN", "Name", "Branch", "Phone");
+        System.out.println("---------------------------------------------------------------");
+
+        for (Student s : students) {
+            s.display();
+        }
+
+        sc.close();
+    }
+}
+Input & OutputPlaintextEnter the number of students: 2
+
+Enter details of Student 1
+Enter USN: 1VE23CS001
+Enter Name: Shruthi
+Enter Branch: CSE
+Enter Phone: 9876543210
+
+Enter details of Student 2
+Enter USN: 1VE23CS002
+Enter Name: Rahul
+Enter Branch: ISE
+Enter Phone: 9123456789
+
+---------------- Student Details ----------------
+USN             Name                 Branch          Phone
+---------------------------------------------------------------
+1VE23CS001      Shruthi              CSE             9876543210
+1VE23CS002      Rahul                ISE             9123456789
+Program 4: Shape PolymorphismProblem Statement: Develop a Java program to create a class named Shape. Create three subclasses namely: Circle, Triangle, and Square. Each class has two member functions named draw() and erase(). Demonstrate polymorphism concepts by developing suitable methods, defining member data, and a main program.   Code (ShapeDemo.java)Java// Base class representing a general Shape
+class Shape {
+    protected String name; // Name of the shape
+
+    // Constructor that initializes the shape's name
+    public Shape(String name) {
+        this.name = name;
+    }
+
+    // Method to draw the shape
+    public void draw() {
+        System.out.println("Drawing a " + name);
+    }
+
+    // Method to erase the shape
+    public void erase() {
+        System.out.println("Erasing a " + name);
+    }
+}
+
+// Circle class that extends Shape
+class Circle extends Shape {
+    private double radius; // Radius of the circle
+
+    // Constructor that initializes the name and radius of the circle
+    public Circle(String name, double radius) {
+        super(name); // Call to the superclass constructor
+        this.radius = radius; // Initialize radius
+    }
+
+    // Override draw method for Circle
+    @Override
+    public void draw() {
+        System.out.println("Drawing a circle with radius " + radius);
+    }
+
+    // Override erase method for Circle
+    @Override
+    public void erase() {
+        System.out.println("Erasing a circle with radius " + radius);
+    }
+}
+
+// Triangle class that extends Shape
+class Triangle extends Shape {
+    private double base;   // Base of the triangle
+    private double height; // Height of the triangle
+
+    // Constructor that initializes the name, base, and height of the triangle
+    public Triangle(String name, double base, double height) {
+        super(name); // Call to the superclass constructor
+        this.base = base;     // Initialize base
+        this.height = height; // Initialize height
+    }
+
+    // Override draw method for Triangle
+    @Override
+    public void draw() {
+        System.out.println("Drawing a triangle with base " + base + " and height " + height);
+    }
+
+    // Override erase method for Triangle
+    @Override
+    public void erase() {
+        System.out.println("Erasing a triangle with base " + base + " and height " + height);
+    }
+}
+
+// Square class that extends Shape
+class Square extends Shape {
+    private double side; // Side length of the square
+
+    // Constructor that initializes the name and side length of the square
+    public Square(String name, double side) {
+        super(name); // Call to the superclass constructor
+        this.side = side; // Initialize side length
+    }
+
+    // Override draw method for Square
+    @Override
+    public void draw() {
+        System.out.println("Drawing a square with side length " + side);
+    }
+
+    // Override erase method for Square
+    @Override
+    public void erase() {
+        System.out.println("Erasing a square with side length " + side);
+    }
+}
+
+// Main class to demonstrate the shape classes
+public class ShapeDemo {
+    public static void main(String[] args) {
+        // Create an array of Shape references
+        Shape[] shapes = new Shape[3];
+
+        // Initialize shapes with specific instances
+        shapes[0] = new Circle("Circle", 5.0);
+        shapes[1] = new Triangle("Triangle", 4.0, 6.0);
+        shapes[2] = new Square("Square", 3.0);
+
+        // Loop through each shape and call draw and erase methods
+        for (Shape shape : shapes) {
+            shape.draw();  // Draw the shape
+            shape.erase(); // Erase the shape
+            System.out.println(); // Print a blank line for better readability
+        }
+    }
+}
+OutputPlaintextDrawing a circle with radius 5.0
+Erasing a circle with radius 5.0
+
+Drawing a triangle with base 4.0 and height 6.0
+Erasing a triangle with base 4.0 and height 6.0
+
+Drawing a square with side length 3.0
+Erasing a square with side length 3.0
+Program 5: Resizable InterfaceProblem Statement: Develop a Java program to create an interface Resizable with methods resizeWidth(int width) and resizeHeight(int height) that allow an object to be resized. Create a class Rectangle that implements the Resizable interface and implements the resize methods.Code (Main.java)Java// Interface
+interface Resizable {
+    void resizeWidth(int width);
+    void resizeHeight(int height);
+}
+
+// Rectangle class implementing Resizable
+class Rectangle implements Resizable {
+    int width, height;
+
+    // Constructor
+    Rectangle(int width, int height) {
+        this.width = width;
+        this.height = height;
+    }
+
+    // Resize width
+    public void resizeWidth(int width) {
+        this.width = width;
+    }
+
+    // Resize height
+    public void resizeHeight(int height) {
+        this.height = height;
+    }
+
+    // Display dimensions
+    void display() {
+        System.out.println("Width = " + width);
+        System.out.println("Height = " + height);
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        Rectangle r = new Rectangle(10, 20);
+
+        System.out.println("Before Resizing:");
+        r.display();
+
+        r.resizeWidth(30);
+        r.resizeHeight(40);
+
+        System.out.println("\nAfter Resizing:");
+        r.display();
+    }
+}
+OutputPlaintextBefore Resizing:
+Width = 10
+Height = 20
+
+After Resizing:
+Width = 30
+Height = 40
