@@ -1,0 +1,162 @@
+Program 6 — Packages (mypack)
+In Eclipse, you don't need manual javac -d . commands—just create a package named mypack under src/, put MyPackageClass.java inside it, and put PackageDemo.java in the default package (directly under src/) or another package.
+
+File: src/mypack/MyPackageClass.java
+
+Java
+package mypack;
+
+public class MyPackageClass {
+    public void displayMessage() {
+        System.out.println("Hello from MyPackageClass in mypack package!");
+    }
+
+    public static int addNumbers(int a, int b) {
+        return a + b;
+    }
+}
+File: src/PackageDemo.java
+
+Java
+import mypack.MyPackageClass;
+
+public class PackageDemo {
+    public static void main(String[] args) {
+        MyPackageClass myPackageObject = new MyPackageClass();
+        myPackageObject.displayMessage();
+
+        int result = MyPackageClass.addNumbers(5, 3);
+        System.out.println("Result of adding numbers: " + result);
+    }
+}
+Program 7 — Custom Exception
+Fixed the Java naming convention (DivisionByZeroException instead of divisionByZero) and kept the class name aligned with the file name for Eclipse.
+
+File: src/Program7.java
+
+Java
+class DivisionByZeroException extends Exception {
+    public DivisionByZeroException(String msg) {
+        super(msg);
+    }
+}
+
+public class Program7 {
+    public static void main(String[] args) {
+        int a = 10, b = 0;
+
+        try {
+            if (b == 0) {
+                throw new DivisionByZeroException("--Division is not possible--");
+            }
+            System.out.println("result = " + (a / b));
+        } catch (DivisionByZeroException e) {
+            System.out.println(e.getMessage());
+        } finally {
+            System.out.println("Finally block executed");
+        }
+    }
+}
+Program 8 — Threads
+Removed start() from inside the constructor (which leaks this before construction finishes) and fixed the @Override annotation. You call start() on the object in main() instead.
+
+File: src/ThreadConcurrentExample.java
+
+Java
+class MyThread extends Thread {
+    public MyThread(String name) {
+        super(name);
+    }
+
+    @Override
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(Thread.currentThread().getName() + " Count: " + i);
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(Thread.currentThread().getName() + " Thread interrupted.");
+            }
+        }
+    }
+}
+
+public class ThreadConcurrentExample {
+    public static void main(String[] args) {
+        MyThread myThread = new MyThread("Child Thread");
+        myThread.start(); // Start after the object is fully constructed
+
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(Thread.currentThread().getName() + " Thread Count: " + i);
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(Thread.currentThread().getName() + " Thread interrupted.");
+            }
+        }
+    }
+}
+Program 9 — Enum (Department)
+Fixed the spec mismatch: changed AIML to CSE to match the prompt (CSE, ISE, ECE, and MECH), updated the prompt text, and used try-with-resources to close Scanner cleanly.
+
+File: src/DepartmentDemo.java
+
+Java
+import java.util.Scanner;
+
+public class DepartmentDemo {
+    enum Department {
+        CSE, ISE, ECE, MECH
+    }
+
+    public static void main(String[] args) {
+        try (Scanner scan = new Scanner(System.in)) {
+            System.out.println("Enter department name (CSE/ISE/ECE/MECH):");
+            String input = scan.next();
+
+            try {
+                Department dept = Department.valueOf(input.toUpperCase());
+                System.out.println("Selected Department: " + dept);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid department entered!");
+            }
+        }
+    }
+}
+Program 10 — Wrapper Classes
+Added NumberFormatException handling so non-numeric input doesn't crash the program, closed Scanner with try-with-resources, and corrected the comment (unboxing happens during arithmetic; Integer.valueOf(...) handles parsing into wrapper objects).
+
+File: src/MarksWrapperDemo.java
+
+Java
+import java.util.Scanner;
+
+public class MarksWrapperDemo {
+    public static void main(String[] args) {
+        try (Scanner scan = new Scanner(System.in)) {
+            System.out.println("Enter marks for Subject 1:");
+            String mark1Str = scan.next();
+            System.out.println("Enter marks for Subject 2:");
+            String mark2Str = scan.next();
+            System.out.println("Enter marks for Subject 3:");
+            String mark3Str = scan.next();
+
+            // Convert String to wrapper objects (Integer)
+            Integer mark1 = Integer.valueOf(mark1Str);
+            Integer mark2 = Integer.valueOf(mark2Str);
+            Integer mark3 = Integer.valueOf(mark3Str);
+
+            // Unboxing happens here during arithmetic
+            int total = mark1 + mark2 + mark3;
+            double average = total / 3.0;
+
+            System.out.println("\nSubject 1 Marks: " + mark1);
+            System.out.println("Subject 2 Marks: " + mark2);
+            System.out.println("Subject 3 Marks: " + mark3);
+            System.out.println("Total Marks: " + total);
+            System.out.println("Average Marks: " + average);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input! Please enter valid integer marks.");
+        }
+    }
+}
